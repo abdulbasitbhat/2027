@@ -13,10 +13,34 @@ namespace MyApp
             Basics.Printing();  //Static functions are not part of obj but are part of class, so can be used directly. Its shared across all objects, if it was a variabnle like ststic int count, and any object changed it, all object will get it as updated.
             Basics.Types();
             Basics.Casting();
+            Basics.Maths();
+            Basics.Conditionals();
+            Basics.Looping();
+            Basics.Strings();
+            Basics.Arrays();
+
+
+            Methods.MyMethod();
+            Methods.MyMethod2("Abdul");
+            Methods.MyMethod3("Abdul", 26);
+            Methods.MyMethod4();
+            Methods.MyMethod5(2);
+            Methods.MyMethod6(child3: "John", child1: "Liam", child2: "Jenny");
+            Methods.PlusMethod(10, 2);
+            Methods.PlusMethod(10.6, 12.8);
+            Methods.ShareCoinsPublic();
+            Methods.AddPointsPublic();
+            Methods.Countdown(5);
+
+
+      
         }
 
         
     }
+
+
+
 
     class Basics{
         public static void Printing(){
@@ -229,270 +253,295 @@ namespace MyApp
 
             
         }
+}
 
-      class Methods{
-          public static void MyMethod(){
-              Console.WriteLine("Hi");
-          }
 
-          static void MyMethod2(string fname) 
-          {
-              Console.WriteLine(fname);
-          }
+    class Methods
+    {
+        public static void MyMethod()
+        {
+            Console.WriteLine("Hi");
+        }
 
-          static void MyMethod3(string fname, int age) 
-          {
-              Console.WriteLine(fname + " is " + age);
-          }
+        public static void MyMethod2(string fname)
+        {
+            Console.WriteLine(fname);
+        }
 
-          static void MyMethod4(string country = "Norway") 
-          {
-              Console.WriteLine(country);
-          }
+        public static void MyMethod3(string fname, int age)
+        {
+            Console.WriteLine(fname + " is " + age);
+        }
 
-          static int MyMethod5(int x) 
-          {
-              return 5 + x;
-          }
+        public static void MyMethod4(string country = "Norway")
+        {
+            Console.WriteLine(country);
+        }
 
-          static void MyMethod6(string child1, string child2, string child3) 
-          {
-              Console.WriteLine("The youngest child is: " + child3);
-          }
-              //Call MyMethod(child3: "John", child1: "Liam", child2: "Jenny");
+        public static int MyMethod5(int x)
+        {
+            return 5 + x;
+        }
 
-          static void AddPoints(ref int points)
-          {
-              points = points + 10;
-              Console.WriteLine("Inside the method: " + points);
-          }
-          /*
-          Pass refernce and not a copy, any change here makes change in caller var
-            Call
-            int score = 5;
-            AddPoints(ref score);
-          */
+        public static void MyMethod6(string child1, string child2, string child3)
+        {
+            Console.WriteLine("The youngest child is: " + child3);
+        }
+      
+        public static void AddPointsPublic()
+        {
+            int points = 0;
+            AddPoints(ref points);
+            Console.WriteLine("Outside the method: " + points);
+        }
 
-          static int ShareCoins(int coins, int players, out int left)
-          {
-              left = coins % players;
-              return coins / players;
-          }
-          /*
-            Extra return
-            Call
+        static void AddPoints(ref int points)
+        {
+            points = points + 10;
+            Console.WriteLine("Inside the method: " + points);
+        }
+        /*
+        Pass refernce and not a copy, any change here makes change in caller var
+          Call
+          int score = 5;
+          AddPoints(ref score);
+        */
+        public static void ShareCoinsPublic()
+        {
             int left;
             int each = ShareCoins(17, 5, out left);
             Console.WriteLine("Each player gets " + each + " coins");
             Console.WriteLine("Coins left: " + left);
-          */
+        }
 
-          bool success = int.TryParse("123", out int number);
-
-          //Overloading
-          static int PlusMethod(int x, int y)
-          {
-              return x + y;
-          }
-            
-          static double PlusMethod(double x, double y)
-          {
-              return x + y;
-          }
-            
-          /*
+        static int ShareCoins(int coins, int players, out int left)
+        {
+            left = coins % players;
+            return coins / players;
+        }
+        /*
+          Extra return
           Call
-              int myNum1 = PlusMethod(8, 5);
-              double myNum2 = PlusMethod(4.3, 6.26);
-              Console.WriteLine("Int: " + myNum1);
-              Console.WriteLine("Double: " + myNum2);
-          */
+          int left;
+          int each = ShareCoins(17, 5, out left);
+          Console.WriteLine("Each player gets " + each + " coins");
+          Console.WriteLine("Coins left: " + left);
+        */
 
-          //Recursion
-          static void Countdown(int number)
-          {
-              if (number > 0)
-              {
+        bool success = int.TryParse("123", out int number);
+
+        //Overloading
+        public static int PlusMethod(int x, int y)
+        {
+            return x + y;
+        }
+
+        public static double PlusMethod(double x, double y)
+        {
+            return x + y;
+        }
+
+        //Recursion
+        public static void Countdown(int number)
+        {
+            if (number > 0)
+            {
                 Console.WriteLine(number);
                 Countdown(number - 1);
-              }
-          }
-          
-      }
-
-        class Advanced{
-            static void Files(){
-                string txt = "abc";
-                File.WriteAllText("file.txt",txt);
-                string txt2 = File.ReadAllText("file.txt");
             }
-
-            static void Datetimes(){
-                DateTime date = new DateTime(2025,3,14); // 3/14/2025 12:00:00 AM
-                DateTime meeting = new DateTime(2025, 3, 14, 15, 30, 0);
-                // 3/14/2025 3:30:00 PM
-
-                DateTime myDate = new DateTime(2025, 3, 14);
-                Console.WriteLine(myDate.Year);       // 2025
-                Console.WriteLine(myDate.Month);      // 3
-                Console.WriteLine(myDate.Day);        // 14
-                Console.WriteLine(myDate.DayOfWeek);  // Friday
-
-                Console.WriteLine(DateTime.Now);
-                Console.WriteLine(DateTime.Today);
-
-                DateTime myDate1 = new DateTime(2025, 3, 14, 15, 30, 0);
-                Console.WriteLine(myDate1.ToString("yyyy-MM-dd"));         // 2025-03-14
-                Console.WriteLine(myDate1.ToString("HH:mm"));              // 15:30
-                Console.WriteLine(myDate1.ToString("dddd dd MMMM yyyy"));  // Friday 14 March 2025
-
-                DateTime start = new DateTime(2025, 3, 14);
-                DateTime end = start.AddDays(20);
-                Console.WriteLine(end.ToString("yyyy-MM-dd"));  // 2025-04-03
-
-                DateTime myDate2 = new DateTime(2025, 3, 14);
-                Console.WriteLine(myDate2.AddMonths(2).ToString("yyyy-MM-dd"));  // 2025-05-14
-                Console.WriteLine(myDate2.AddYears(1).ToString("yyyy-MM-dd"));   // 2026-03-14
-                Console.WriteLine(myDate2.AddDays(-7).ToString("yyyy-MM-dd"));   // 2025-03-07
-                DateTime today = new DateTime(2025, 3, 14);
-                DateTime birthday = new DateTime(2025, 7, 1);
-                TimeSpan wait = birthday - today;
-                Console.WriteLine(wait.Days);  // 109
-
-                DateTime deadline = new DateTime(2025, 3, 31);
-                DateTime today1 = new DateTime(2025, 3, 14);
-                
-                if (today1 < deadline)
-                {
-                  Console.WriteLine("You still have time.");
-                }
-                else
-                {
-                  Console.WriteLine("Too late!");
-                }
-            }
-
-            static void Lambdas(){
-                Func<int,int> multBy2 = x => x*2; //int as input and int as return. last is return type
-                Func<int, int, int> add = (a, b) => a + b;
-
-                //Without return type
-                Action<string> greet = name => Console.WriteLine("Hello " + name);
-
-                List<int> scores = new List<int> { 8, 15, 3, 22, 11 };
-                List<int> highScores = scores.FindAll(s => s > 10);
-
-                List<string> cars = new List<string> { "Volvo", "BMW", "Ford" };
-                cars.ForEach(car => Console.WriteLine(car));
-            }
-
-            static void Linq(){
-                List<int> scores = new List<int> { 45, 80, 62, 30, 95 };
-                Console.WriteLine(scores.Sum());
-                Console.WriteLine(scores.Min());
-                Console.WriteLine(scores.Max());
-
-                var passed = scores.Where(s => s >= 50); //Lambda inside
-
-                List<string> cars = new List<string> { "Volvo", "BMW", "Ford", "Mazda" };
-                var sorted = cars.OrderBy(c => c);
-                Console.WriteLine(string.Join(", ", sorted));  // BMW, Ford, Mazda, Volvo
-                var abc = cars.OrderBy(c => c.Length);
-                
-                // List<int> scores = new List<int> { 45, 80, 62, 30, 95 };
-                var highFirst = scores.OrderByDescending(s => s);
-                Console.WriteLine(string.Join(", ", highFirst));  // 95, 80, 62, 45, 30
-
-                // List<int> scores = new List<int> { 45, 80, 62, 30, 95 };
-                Console.WriteLine(scores.Count(s => s >= 50));  // 3
-                Console.WriteLine(scores.Sum());                // 312
-                Console.WriteLine(scores.Average());            // 62.4
-                Console.WriteLine(scores.Min());                // 30
-                Console.WriteLine(scores.Max());                // 95
-                Console.WriteLine(scores.First(s => s >= 50));  // 80
-
-                // List<int> scores = new List<int> { 45, 80, 62, 30, 95 };
-                var result = scores.Where(s => s >= 50).OrderBy(s => s);
-                Console.WriteLine(string.Join(", ", result));  // 62, 80, 95
-
-                // List<int> scores = new List<int> { 45, 80, 62, 30, 95 };
-                List<int> passed1 = scores.Where(s => s >= 50).ToList();
-                passed1.Add(70);
-                Console.WriteLine(string.Join(", ", passed1));  // 80, 62, 95, 70
-
-                // List<int> scores = new List<int> { 45, 80, 62, 30, 95 };
-                var passed2 = from s in scores where s >= 50 select s;
-                Console.WriteLine(string.Join(", ", passed2));  // 80, 62, 95
-                
-            }
- 
         }
 
-        class GenericClass<T> 
+    }
+
+
+
+
+
+
+    class Advanced
+    {
+        static void Files()
         {
-            public T content;
+            string txt = "abc";
+            File.WriteAllText("file.txt", txt);
+            string txt2 = File.ReadAllText("file.txt");
         }
 
-        class Generics{
-            static void Print<T>(T value){
-                Console.WriteLine(value);
+        static void Datetimes()
+        {
+            DateTime date = new DateTime(2025, 3, 14); // 3/14/2025 12:00:00 AM
+            DateTime meeting = new DateTime(2025, 3, 14, 15, 30, 0);
+            // 3/14/2025 3:30:00 PM
+
+            DateTime myDate = new DateTime(2025, 3, 14);
+            Console.WriteLine(myDate.Year);       // 2025
+            Console.WriteLine(myDate.Month);      // 3
+            Console.WriteLine(myDate.Day);        // 14
+            Console.WriteLine(myDate.DayOfWeek);  // Friday
+
+            Console.WriteLine(DateTime.Now);
+            Console.WriteLine(DateTime.Today);
+
+            DateTime myDate1 = new DateTime(2025, 3, 14, 15, 30, 0);
+            Console.WriteLine(myDate1.ToString("yyyy-MM-dd"));         // 2025-03-14
+            Console.WriteLine(myDate1.ToString("HH:mm"));              // 15:30
+            Console.WriteLine(myDate1.ToString("dddd dd MMMM yyyy"));  // Friday 14 March 2025
+
+            DateTime start = new DateTime(2025, 3, 14);
+            DateTime end = start.AddDays(20);
+            Console.WriteLine(end.ToString("yyyy-MM-dd"));  // 2025-04-03
+
+            DateTime myDate2 = new DateTime(2025, 3, 14);
+            Console.WriteLine(myDate2.AddMonths(2).ToString("yyyy-MM-dd"));  // 2025-05-14
+            Console.WriteLine(myDate2.AddYears(1).ToString("yyyy-MM-dd"));   // 2026-03-14
+            Console.WriteLine(myDate2.AddDays(-7).ToString("yyyy-MM-dd"));   // 2025-03-07
+            DateTime today = new DateTime(2025, 3, 14);
+            DateTime birthday = new DateTime(2025, 7, 1);
+            TimeSpan wait = birthday - today;
+            Console.WriteLine(wait.Days);  // 109
+
+            DateTime deadline = new DateTime(2025, 3, 31);
+            DateTime today1 = new DateTime(2025, 3, 14);
+
+            if (today1 < deadline)
+            {
+                Console.WriteLine("You still have time.");
             }
+            else
+            {
+                Console.WriteLine("Too late!");
+            }
+        }
+
+        static void Lambdas()
+        {
+            Func<int, int> multBy2 = x => x * 2; //int as input and int as return. last is return type
+            Func<int, int, int> add = (a, b) => a + b;
+
+            //Without return type
+            Action<string> greet = name => Console.WriteLine("Hello " + name);
+
+            List<int> scores = new List<int> { 8, 15, 3, 22, 11 };
+            List<int> highScores = scores.FindAll(s => s > 10);
+
+            List<string> cars = new List<string> { "Volvo", "BMW", "Ford" };
+            cars.ForEach(car => Console.WriteLine(car));
+        }
+
+        static void Linq()
+        {
+            List<int> scores = new List<int> { 45, 80, 62, 30, 95 };
+            Console.WriteLine(scores.Sum());
+            Console.WriteLine(scores.Min());
+            Console.WriteLine(scores.Max());
+
+            var passed = scores.Where(s => s >= 50); //Lambda inside
+
+            List<string> cars = new List<string> { "Volvo", "BMW", "Ford", "Mazda" };
+            var sorted = cars.OrderBy(c => c);
+            Console.WriteLine(string.Join(", ", sorted));  // BMW, Ford, Mazda, Volvo
+            var abc = cars.OrderBy(c => c.Length);
+
+            // List<int> scores = new List<int> { 45, 80, 62, 30, 95 };
+            var highFirst = scores.OrderByDescending(s => s);
+            Console.WriteLine(string.Join(", ", highFirst));  // 95, 80, 62, 45, 30
+
+            // List<int> scores = new List<int> { 45, 80, 62, 30, 95 };
+            Console.WriteLine(scores.Count(s => s >= 50));  // 3
+            Console.WriteLine(scores.Sum());                // 312
+            Console.WriteLine(scores.Average());            // 62.4
+            Console.WriteLine(scores.Min());                // 30
+            Console.WriteLine(scores.Max());                // 95
+            Console.WriteLine(scores.First(s => s >= 50));  // 80
+
+            // List<int> scores = new List<int> { 45, 80, 62, 30, 95 };
+            var result = scores.Where(s => s >= 50).OrderBy(s => s);
+            Console.WriteLine(string.Join(", ", result));  // 62, 80, 95
+
+            // List<int> scores = new List<int> { 45, 80, 62, 30, 95 };
+            List<int> passed1 = scores.Where(s => s >= 50).ToList();
+            passed1.Add(70);
+            Console.WriteLine(string.Join(", ", passed1));  // 80, 62, 95, 70
+
+            // List<int> scores = new List<int> { 45, 80, 62, 30, 95 };
+            var passed2 = from s in scores where s >= 50 select s;
+            Console.WriteLine(string.Join(", ", passed2));  // 80, 62, 95
+
+        }
+
+    }
+
+
+
+
+
+    class GenericClass<T>
+    {
+        public T content;
+    }
+
+    class Generics
+    {
+        static void Print<T>(T value)
+        {
+            Console.WriteLine(value);
+        }
+        /*
+        Print(25);
+        Print("Hi");
+        Print(true);
+        */
+
+        static void GenericClassUse()
+        {
+            GenericClass<int> int_class = new GenericClass<int>();
+            int_class.content = 10;
+
+            GenericClass<string> string_class = new GenericClass<string>();
+            string_class.content = "hello";
+
             /*
-            Print(25);
-            Print("Hi");
-            Print(true);
+            Other examples
+                List<string> cars = new List<string>();  // T is string
+                List<int> scores = new List<int>();      // T is int
+
+                Dictionary<string, int> ages = new Dictionary<string, int>();  // TKey is string, TValue is int
             */
-
-            static void GenericClassUse(){
-                GenericClass<int> int_class = new GenericClass<int>();
-                int_class.content = 10;
-
-                GenericClass<string> string_class = new GenericClass<string>();
-                string_class.content = "hello";
-
-                /*
-                Other examples
-                    List<string> cars = new List<string>();  // T is string
-                    List<int> scores = new List<int>();      // T is int
-
-                    Dictionary<string, int> ages = new Dictionary<string, int>();  // TKey is string, TValue is int
-                */
-            }
         }
+    }
 
-        class Errors
+
+
+
+    class Errors
+    {
+        static void ExceptionHandling1()
         {
-            static void ExceptionHandling1()
+            try
             {
-                try 
-                {
-                  int[] myNumbers = {1, 2, 3};
-                  Console.WriteLine(myNumbers[10]);
-                }
-                catch (Exception e)
-                {
-                  Console.WriteLine(e.Message);
-                }
-                finally
-                {
-                  Console.WriteLine("The 'try catch' is finished.");
-                }
+                int[] myNumbers = { 1, 2, 3 };
+                Console.WriteLine(myNumbers[10]);
             }
-            static void ExceptionHandling2(int age)
+            catch (Exception e)
             {
-                if (age < 18)
-                {
-                    throw new ArithmeticException("Access denied - You must be at least 18 years old.");
-                }
-                else
-                {
-                    Console.WriteLine("Access granted - You are old enough!");
-                }
+                Console.WriteLine(e.Message);
             }
-            
+            finally
+            {
+                Console.WriteLine("The 'try catch' is finished.");
+            }
+        }
+        static void ExceptionHandling2(int age)
+        {
+            if (age < 18)
+            {
+                throw new ArithmeticException("Access denied - You must be at least 18 years old.");
+            }
+            else
+            {
+                Console.WriteLine("Access granted - You are old enough!");
+            }
         }
 
-        
-        
     }
 }
